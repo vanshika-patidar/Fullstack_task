@@ -122,7 +122,7 @@ export default function Footer() {
             <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">Contact</h4>
             <ul className="space-y-2 text-sm text-gray-200">
               <li>123 Business Avenue</li>
-              <li>New York, NY 10001</li>
+              <li>Indore, 10001</li>
               <li>+1 (555) 123-4567</li>
               <li>hello@luxeestate.com</li>
             </ul>

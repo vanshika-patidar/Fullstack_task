@@ -109,7 +109,7 @@ export default function ContactForm() {
                 <FormItem>
                   <FormLabel>City</FormLabel>
                   <FormControl>
-                    <Input placeholder="New York" {...field} className="bg-gray-50 border-gray-200" />
+                    <Input placeholder="Indore" {...field} className="bg-gray-50 border-gray-200" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

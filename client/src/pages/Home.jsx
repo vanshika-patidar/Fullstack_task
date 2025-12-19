@@ -13,6 +13,7 @@ export default function Home() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Fetch data only (NO scroll logic here)
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -43,20 +44,25 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      
+
       <main>
+        {/* HOME / HERO */}
         <Hero />
 
-        {/* Projects Section */}
-        <section id="projects" className="py-24 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* PROJECTS */}
+        <section id="projects" className="py-24 bg-gray-50 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-16">
-              <span className="text-yellow-500 font-medium tracking-widest uppercase text-sm">Portfolio</span>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold text-blue-600 mt-2">Featured Projects</h2>
+              <span className="text-yellow-500 uppercase text-sm">
+                Portfolio
+              </span>
+              <h2 className="text-5xl font-serif font-bold text-blue-600 mt-2">
+                Featured Projects
+              </h2>
               <div className="h-1 w-20 bg-yellow-400 mx-auto mt-6" />
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div className="grid md:grid-cols-3 gap-8">
               {projects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
@@ -64,16 +70,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Clients Section */}
-        <section id="clients" className="py-24 bg-white border-y border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* CLIENTS */}
+        <section id="clients" className="py-24 bg-white border-y scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-16">
-              <span className="text-yellow-500 font-medium tracking-widest uppercase text-sm">Testimonials</span>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold text-blue-600 mt-2">Happy Clients</h2>
+              <span className="text-yellow-500 uppercase text-sm">
+                Testimonials
+              </span>
+              <h2 className="text-5xl font-serif font-bold text-blue-600 mt-2">
+                Happy Clients
+              </h2>
               <div className="h-1 w-20 bg-yellow-400 mx-auto mt-6" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8">
               {clients.map((client) => (
                 <ClientCard key={client.id} client={client} />
               ))}
@@ -81,41 +91,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-24 bg-gray-50 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-1/3 h-full bg-yellow-300/5 skew-x-12 transform translate-x-1/4" />
-          
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        {/* CONTACT */}
+        <section id="contact" className="py-24 bg-gray-50 scroll-mt-24">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <span className="text-yellow-500 font-medium tracking-widest uppercase text-sm">Contact Us</span>
-                <h2 className="text-3xl md:text-5xl font-serif font-bold text-blue-600 mt-2 mb-6">Let's Discuss Your Next Vision</h2>
-                <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-                  Ready to start your project? We are here to help you turn your vision into reality. 
-                  Contact us for a consultation or to learn more about our services.
+                <span className="text-yellow-500 uppercase text-sm">
+                  Contact Us
+                </span>
+                <h2 className="text-5xl font-serif font-bold text-blue-600 mt-2 mb-6">
+                  Let's Discuss Your Next Vision
+                </h2>
+                <p className="text-gray-600 text-lg">
+                  Ready to start your project? We are here to help you turn your
+                  vision into reality.
                 </p>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-white p-3 rounded-lg shadow-sm text-yellow-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-blue-600">Call Us</h4>
-                      <p className="text-gray-600">+1 (555) 123-4567</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-white p-3 rounded-lg shadow-sm text-yellow-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-blue-600">Email Us</h4>
-                      <p className="text-gray-600">hello@luxeestate.com</p>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               <ContactForm />
