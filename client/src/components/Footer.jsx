@@ -31,11 +31,7 @@ export default function Footer() {
         description: "Thank you for subscribing.",
       });
       setEmail("");
-
-    } catch (error) {
-
     } catch {
-
       toast({
         title: "Error",
         description: "Failed to subscribe.",
@@ -47,19 +43,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-blue-600 text-white overflow-x-hidden">
-      {/* Footer Navbar */}
-      <div className="border-b border-blue-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:justify-between md:items-center py-6 gap-6">
-            
-
     <footer className="bg-blue-600 text-white w-full overflow-x-hidden">
       {/* Footer Navbar */}
       <div className="border-b border-blue-500">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-6">
-
 
             {/* Logo */}
             <Link
@@ -69,21 +57,13 @@ export default function Footer() {
               LUXE<span className="text-yellow-300">ESTATE</span>
             </Link>
 
-
-            {/* Navigation */}
-
             {/* Navigation Links (Desktop only) */}
-
             <div className="hidden md:flex items-center space-x-6">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-
-                  className="text-white hover:text-yellow-300 transition-colors font-medium text-xs uppercase tracking-wider whitespace-nowrap"
-
                   className="hover:text-yellow-300 text-xs uppercase tracking-wider"
-
                 >
                   {link.name}
                 </a>
@@ -93,32 +73,6 @@ export default function Footer() {
             {/* Newsletter */}
             <form
               onSubmit={handleNewsletterSubmit}
-
-              className="w-full md:w-auto bg-white/10 px-4 py-3 rounded-md"
-            >
-              <div className="flex flex-col sm:flex-row gap-2 w-full max-w-md">
-                <span className="text-sm font-medium sm:self-center">
-                  Subscribe Us
-                </span>
-
-                <Input
-                  type="email"
-                  placeholder="Enter Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-white text-black placeholder:text-gray-500 border-0 h-9 px-3 text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-                  required
-                />
-
-                <Button
-                  type="submit"
-                  disabled={isSubscribing}
-                  className="w-full sm:w-auto bg-white text-blue-600 hover:bg-gray-100 h-9 px-4 text-sm"
-                >
-                  {isSubscribing ? "..." : "Subscribe"}
-                </Button>
-              </div>
-
               className="
                 w-full md:w-auto
                 flex flex-col sm:flex-row
@@ -161,42 +115,26 @@ export default function Footer() {
               >
                 {isSubscribing ? "..." : "Subscribe"}
               </Button>
-
             </form>
           </div>
         </div>
       </div>
 
       {/* Footer Content */}
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div>
-            <p className="text-gray-200 text-sm leading-relaxed">
-              Leading the way in luxury real estate development and architectural consulting. Building the future, today.
-
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div>
             <p className="text-gray-200 text-sm leading-relaxed">
               Leading the way in luxury real estate development and architectural
               consulting. Building the future, today.
-
             </p>
           </div>
 
           <div>
-
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">
-              Quick Links
-            </h4>
-            <ul className="space-y-2 text-sm text-gray-200">
-
             <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
               Quick Links
             </h4>
             <ul className="space-y-2 text-sm">
-
               <li><a href="/" className="hover:text-yellow-300">Home</a></li>
               <li><a href="/about" className="hover:text-yellow-300">About</a></li>
               <li><a href="#projects" className="hover:text-yellow-300">Projects</a></li>
@@ -205,17 +143,10 @@ export default function Footer() {
           </div>
 
           <div>
-
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">
-              Services
-            </h4>
-            <ul className="space-y-2 text-sm text-gray-200">
-
             <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
               Services
             </h4>
             <ul className="space-y-2 text-sm">
-
               <li>Architectural Design</li>
               <li>Interior Consulting</li>
               <li>Project Management</li>
@@ -224,21 +155,12 @@ export default function Footer() {
           </div>
 
           <div>
-
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">
-              Contact
-            </h4>
-            <ul className="space-y-2 text-sm text-gray-200">
-              <li>123 Business Avenue</li>
-              <li>Indore, 10001</li>
-
             <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
               Contact
             </h4>
             <ul className="space-y-2 text-sm">
               <li>123 Business Avenue</li>
               <li>Indore, India</li>
-
               <li>+1 (555) 123-4567</li>
               <li>hello@luxeestate.com</li>
             </ul>
