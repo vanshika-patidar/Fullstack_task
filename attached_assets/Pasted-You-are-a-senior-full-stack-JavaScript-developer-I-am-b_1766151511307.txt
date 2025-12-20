@@ -1,3 +1,4 @@
+
 You are a senior full-stack JavaScript developer.
 
 I am building a FULL STACK WEB APPLICATION for a placement assignment.
@@ -171,3 +172,178 @@ The final project must fully satisfy a full-stack placement task:
 - Backend APIs
 - Data fetching from backend
 - Ready for GitHub submission
+=======
+You are a senior full-stack JavaScript developer.
+
+I am building a FULL STACK WEB APPLICATION for a placement assignment.
+Generate COMPLETE, WORKING, CLEAN JavaScript code (NO TypeScript).
+
+DO NOT skip any feature mentioned below.
+
+════════════════════════════════════
+TECH STACK (STRICT — DO NOT CHANGE)
+════════════════════════════════════
+Frontend:
+- React (Vite)
+- JavaScript (JS only)
+- Tailwind CSS
+- Axios
+- React Router DOM
+
+Backend:
+- Node.js
+- Express.js
+- MongoDB (Mongoose)
+- Multer for image upload
+- Cloudinary for image storage
+
+Database:
+- MongoDB Atlas (free tier)
+
+════════════════════════════════════
+PROJECT STRUCTURE (MANDATORY)
+════════════════════════════════════
+/client
+  /src
+    /pages
+    /components
+    api.js
+/server
+  index.js
+  /models
+  /routes
+  .env
+
+════════════════════════════════════
+PROJECT REQUIREMENTS (FROM TASK PDF)
+════════════════════════════════════
+
+1. LANDING PAGE (Frontend)
+
+Create a landing page similar to the provided reference image (consulting / real-estate style).
+
+Sections REQUIRED:
+
+1. Hero Section
+   - Static content
+   - Professional layout
+
+2. “Our Projects” Section
+   - Fetch projects from backend API
+   - Display:
+     - Project image
+     - Project name
+     - Project description
+     - Dummy “Read More” button (NON-functional)
+
+3. “Happy Clients” Section
+   - Fetch clients from backend API
+   - Display:
+     - Client image
+     - Client name
+     - Client designation
+     - Client description
+
+4. Contact Form Section
+   Inputs:
+   - Full Name
+   - Email Address
+   - Mobile Number
+   - City
+   Button:
+   - Submit
+   On submit:
+   - Send data to backend
+   - Data must be visible in admin panel
+
+5. Newsletter Subscription Section
+   - Email input
+   - Subscribe button
+   - On submit, send email to backend
+
+════════════════════════════════════
+2. ADMIN PANEL (Frontend)
+════════════════════════════════════
+
+Create a simple admin panel (NO authentication).
+
+Admin Features:
+- Add Project
+  - Image upload
+  - Name
+  - Description
+- Add Client
+  - Image upload
+  - Name
+  - Designation
+  - Description
+- View Contact Form Submissions
+  - Full Name
+  - Email
+  - Mobile Number
+  - City
+- View Newsletter Subscribed Emails
+
+════════════════════════════════════
+3. BACKEND REQUIREMENTS
+════════════════════════════════════
+
+Create REST APIs using Express:
+
+Projects:
+- POST /projects
+- GET /projects
+
+Clients:
+- POST /clients
+- GET /clients
+
+Contacts:
+- POST /contacts
+- GET /contacts
+
+Newsletter:
+- POST /newsletter
+- GET /newsletter
+
+Create Mongoose schemas for:
+- Project
+- Client
+- Contact
+- Newsletter
+
+Use Multer + Cloudinary for image upload.
+
+════════════════════════════════════
+CODE QUALITY RULES
+════════════════════════════════════
+- JavaScript ONLY
+- Use async/await
+- Clean, readable code
+- Proper folder separation
+- No authentication
+- No Flipr word anywhere in code or repo
+- All required features must work
+
+════════════════════════════════════
+OUTPUT FORMAT (VERY IMPORTANT)
+════════════════════════════════════
+1. Generate BACKEND code first
+   - index.js
+   - models
+   - routes
+2. Then generate FRONTEND code
+   - Landing page components
+   - Admin panel pages
+3. Show code with file names
+4. No explanations, only code
+
+════════════════════════════════════
+GOAL
+════════════════════════════════════
+The final project must fully satisfy a full-stack placement task:
+- Landing page + Admin panel
+- Backend APIs
+- Data fetching from backend
+- Ready for GitHub submission
+>>>>>>> c39f203e8a04beb53f41723cded53021d711ab1f
