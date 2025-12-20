@@ -22,7 +22,7 @@ export default function Footer() {
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
-    
+
     setIsSubscribing(true);
     try {
       await api.subscribeNewsletter(email);
@@ -31,7 +31,7 @@ export default function Footer() {
         description: "Thank you for subscribing.",
       });
       setEmail("");
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Failed to subscribe.",
@@ -43,44 +43,75 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-blue-600 text-white">
-      {/* Navbar Section in Footer */}
+    <footer className="bg-blue-600 text-white w-full overflow-x-hidden">
+      {/* Footer Navbar */}
       <div className="border-b border-blue-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20 gap-8">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 py-6">
+
             {/* Logo */}
-            <Link href="/" className="text-2xl font-serif font-bold tracking-tight whitespace-nowrap flex-shrink-0">
+            <Link
+              href="/"
+              className="text-2xl font-serif font-bold tracking-tight whitespace-nowrap"
+            >
               LUXE<span className="text-yellow-300">ESTATE</span>
             </Link>
-            
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-6 flex-shrink-0">
+
+            {/* Navigation Links (Desktop only) */}
+            <div className="hidden md:flex items-center space-x-6">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-white hover:text-yellow-300 transition-colors font-medium text-xs uppercase tracking-wider whitespace-nowrap"
+                  className="hover:text-yellow-300 text-xs uppercase tracking-wider"
                 >
                   {link.name}
                 </a>
               ))}
             </div>
 
-            {/* Newsletter Subscribe */}
-            <form onSubmit={handleNewsletterSubmit} className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-md flex-shrink-0">
-              <span className="text-sm font-medium whitespace-nowrap">Subscribe Us</span>
+            {/* Newsletter */}
+            <form
+              onSubmit={handleNewsletterSubmit}
+              className="
+                w-full md:w-auto
+                flex flex-col sm:flex-row
+                gap-2
+                bg-white/10
+                px-3 py-2
+                rounded-md
+              "
+            >
+              <span className="text-sm font-medium whitespace-nowrap">
+                Subscribe Us
+              </span>
+
               <Input
                 type="email"
                 placeholder="Enter Email Address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-white text-black placeholder:text-gray-500 border-0 h-9 px-3 text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="
+                  bg-white text-black
+                  placeholder:text-gray-500
+                  border-0
+                  h-9 px-3 text-sm
+                  w-full sm:w-56
+                  focus-visible:ring-0
+                  focus-visible:ring-offset-0
+                "
                 required
               />
+
               <Button
                 type="submit"
                 disabled={isSubscribing}
-                className="bg-white text-blue-600 hover:bg-gray-100 h-9 px-4 text-sm whitespace-nowrap flex-shrink-0"
+                className="
+                  bg-white text-blue-600
+                  hover:bg-gray-100
+                  h-9 px-4 text-sm
+                  w-full sm:w-auto
+                "
               >
                 {isSubscribing ? "..." : "Subscribe"}
               </Button>
@@ -90,50 +121,57 @@ export default function Footer() {
       </div>
 
       {/* Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-1">
+          <div>
             <p className="text-gray-200 text-sm leading-relaxed">
-              Leading the way in luxury real estate development and architectural consulting. Building the future, today.
+              Leading the way in luxury real estate development and architectural
+              consulting. Building the future, today.
             </p>
           </div>
-          
+
           <div>
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">Quick Links</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
-              <li><a href="/" className="hover:text-yellow-300 transition-colors">Home</a></li>
-              <li><a href="/about" className="hover:text-yellow-300 transition-colors">About</a></li>
-              <li><a href="#projects" className="hover:text-yellow-300 transition-colors">Projects</a></li>
-              <li><a href="#contact" className="hover:text-yellow-300 transition-colors">Contact</a></li>
+            <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/" className="hover:text-yellow-300">Home</a></li>
+              <li><a href="/about" className="hover:text-yellow-300">About</a></li>
+              <li><a href="#projects" className="hover:text-yellow-300">Projects</a></li>
+              <li><a href="#contact" className="hover:text-yellow-300">Contact</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">Services</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
-              <li><a href="#" className="hover:text-yellow-300 transition-colors">Architectural Design</a></li>
-              <li><a href="#" className="hover:text-yellow-300 transition-colors">Interior Consulting</a></li>
-              <li><a href="#" className="hover:text-yellow-300 transition-colors">Project Management</a></li>
-              <li><a href="#" className="hover:text-yellow-300 transition-colors">Real Estate Strategy</a></li>
+            <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
+              Services
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li>Architectural Design</li>
+              <li>Interior Consulting</li>
+              <li>Project Management</li>
+              <li>Real Estate Strategy</li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-yellow-300 mb-4 uppercase tracking-wider text-sm">Contact</h4>
-            <ul className="space-y-2 text-sm text-gray-200">
+            <h4 className="font-bold text-yellow-300 mb-4 uppercase text-sm">
+              Contact
+            </h4>
+            <ul className="space-y-2 text-sm">
               <li>123 Business Avenue</li>
-              <li>Indore, 10001</li>
+              <li>Indore, India</li>
               <li>+1 (555) 123-4567</li>
               <li>hello@luxeestate.com</li>
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-blue-500 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-200">
           <p>© 2024 LuxeEstate. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-yellow-300 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-yellow-300 transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-yellow-300">Privacy Policy</a>
+            <a href="#" className="hover:text-yellow-300">Terms of Service</a>
           </div>
         </div>
       </div>
