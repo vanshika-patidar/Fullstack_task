@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import heroBg from "@assets/generated_images/modern_office_building_at_sunset.png";
+import heroBg from "../assets/generated_images/modern_office_building_at_sunset.png";
+
 
 export default function Hero() {
   return (
