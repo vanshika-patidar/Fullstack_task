@@ -375,7 +375,7 @@ export default function Admin() {
   return (
     <div className="flex min-h-screen bg-gray-100">
       <AdminSidebar />
-      <div className="flex-1 ml-64">
+      <div className="flex-1 min-w-0 ml-0 md:ml-64 pt-16 md:pt-0">
         <Switch>
           <Route path="/admin" component={Overview} />
           <Route path="/admin/projects" component={ProjectsManager} />

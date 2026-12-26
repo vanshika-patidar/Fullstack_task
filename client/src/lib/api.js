@@ -63,7 +63,25 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const getStorage = (key, defaultData) => {
   const stored = localStorage.getItem(key);
-  if (stored) return JSON.parse(stored);
+
+  if (stored) {
+    const data = JSON.parse(stored);
+
+    if (key === "projects" || key === "clients") {
+      return data.map((item) => {
+        const original = defaultData.find(
+          (entry) => entry.id === item.id
+        );
+
+        return original
+          ? { ...item, image: original.image }
+          : item;
+      });
+    }
+
+    return data;
+  }
+
   localStorage.setItem(key, JSON.stringify(defaultData));
   return defaultData;
 };
