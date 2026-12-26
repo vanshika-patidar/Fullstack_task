@@ -8,7 +8,8 @@ export default function Navbar() {
   const close = () => setIsOpen(false);
 
   return (
-      <nav className="fixed top-0 left-0 right-0 w-full max-w-full box-border z-50 bg-blue-600 text-white shadow-lg">      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+        <nav className="fixed top-0 inset-x-0 z-50 bg-blue-600 text-white shadow-lg">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
 
         {/* Logo */}
         <Link
